@@ -1,0 +1,879 @@
+# Q1: Smart Security System - AND Gate using Perceptron
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import Perceptron
+
+# Step 1: Create Dataset
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+y = np.array([0, 0, 0, 1])
+
+# Step 2: Create Perceptron Model
+model = Perceptron(max_iter=1000, eta0=0.1, random_state=42)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Predict Output
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame(X, columns=["ID Card", "Biometric"])
+df["Actual Access"] = y
+df["Predicted Access"] = y_pred
+
+print("Smart Security System - AND Gate")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[1, 1]])
+print("\nAccess Prediction:", model.predict(test)[0])
+
+
+
+
+# Q2: Workshop Registration - OR Gate using Perceptron
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import Perceptron
+
+# Step 1: Create Dataset
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+y = np.array([0, 1, 1, 1])
+
+# Step 2: Create Model
+model = Perceptron(max_iter=1000, eta0=0.1, random_state=42)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Prediction
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame(X, columns=["Online", "Offline"])
+df["Actual Eligible"] = y
+df["Predicted Eligible"] = y_pred
+
+print("Workshop Registration - OR Gate")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[0, 1]])
+print("\nEligibility Prediction:", model.predict(test)[0])
+
+
+
+# Q3: Smart Lighting System - XOR using MLPClassifier
+
+import numpy as np
+import pandas as pd
+from sklearn.neural_network import MLPClassifier
+
+# Step 1: Create Dataset
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+y = np.array([0, 1, 1, 0])
+
+# Step 2: Create MLP Model
+model = MLPClassifier(
+    hidden_layer_sizes=(4,),
+    activation='tanh',
+    solver='lbfgs',
+    max_iter=5000,
+    random_state=42
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Prediction
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame(X, columns=["SwitchA", "SwitchB"])
+df["Actual Light"] = y
+df["Predicted Light"] = y_pred
+
+print("Smart Lighting System - XOR Gate")
+print(df)
+
+# Step 6: Accuracy
+print("\nAccuracy:", model.score(X, y))
+
+
+
+# Q4: Student Performance Prediction using MLPClassifier
+
+import numpy as np
+import pandas as pd
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+# Step 1: Create Dataset
+X = np.array([
+    [1],
+    [2],
+    [3],
+    [4],
+    [5],
+    [6]
+])
+
+y = np.array([0, 0, 0, 1, 1, 1])
+
+# Step 2: Create MLP Model
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(5,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Predict Output
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame({
+    "Study Hours": X.flatten(),
+    "Actual Result": y,
+    "Predicted Result": y_pred
+})
+
+print("Student Performance Prediction")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[4.5]])
+print("\nPrediction for 4.5 Study Hours:", model.predict(test)[0])
+
+
+
+# Q5: Examination Eligibility using MLPClassifier
+
+import numpy as np
+import pandas as pd
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+# Step 1: Create Dataset
+X = np.array([
+    [50],
+    [60],
+    [70],
+    [75],
+    [80],
+    [90]
+])
+
+y = np.array([0, 0, 0, 1, 1, 1])
+
+# Step 2: Create MLP Model
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(5,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Predict Output
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame({
+    "Attendance": X.flatten(),
+    "Actual Eligible": y,
+    "Predicted Eligible": y_pred
+})
+
+print("Examination Eligibility Prediction")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[78]])
+print("\nEligibility for 78% Attendance:", model.predict(test)[0])
+
+
+
+# Q6: Employee Training using SGDClassifier
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+# Step 1: Create Dataset
+X = np.array([
+    [10],
+    [20],
+    [30],
+    [40],
+    [50],
+    [60]
+])
+
+y = np.array([0, 0, 0, 1, 1, 1])
+
+# Step 2: Create SGD Model
+model = make_pipeline(
+    StandardScaler(),
+    SGDClassifier(
+        loss='hinge',
+        max_iter=5000,
+        tol=1e-4,
+        random_state=42
+    )
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Predict Output
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame({
+    "Score": X.flatten(),
+    "Actual Eligible": y,
+    "Predicted Eligible": y_pred
+})
+
+print("Employee Training Eligibility")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[45]])
+print("\nPrediction for Score 45:", model.predict(test)[0])
+
+
+
+# Q7: Recruitment Screening using SGDClassifier
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+# Step 1: Create Dataset
+X = np.array([
+    [30],
+    [40],
+    [50],
+    [60],
+    [70],
+    [80]
+])
+
+y = np.array([0, 0, 0, 1, 1, 1])
+
+# Step 2: Create SGD Model
+model = make_pipeline(
+    StandardScaler(),
+    SGDClassifier(
+        loss='hinge',
+        max_iter=5000,
+        tol=1e-4,
+        random_state=42
+    )
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Predict Output
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame({
+    "Aptitude Score": X.flatten(),
+    "Actual Shortlisted": y,
+    "Predicted Shortlisted": y_pred
+})
+
+print("Recruitment Screening Prediction")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[65]])
+print("\nShortlisting Prediction for score 65:", model.predict(test)[0])
+
+
+
+# Q8: Image Feature Extraction using Convolution
+
+import numpy as np
+from scipy.signal import convolve2d
+
+# Step 1: Create Image Matrix
+image = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+
+# Step 2: Create 3x3 Filter
+# Edge Detection Filter
+kernel = np.array([
+    [-1, -1, -1],
+    [-1,  8, -1],
+    [-1, -1, -1]
+])
+
+# Step 3: Perform Convolution
+output = convolve2d(image, kernel, mode='valid')
+
+# Step 4: Display Results
+print("Original Image Matrix:")
+print(image)
+
+print("\n3x3 Filter:")
+print(kernel)
+
+print("\nConvolution Result:")
+print(output)
+
+
+
+
+# Q9: Sales Forecast using Sequence Prediction
+# Concept: RNN (Sequence Prediction)
+
+import numpy as np
+from sklearn.neural_network import MLPRegressor
+
+# Step 1: Create Dataset
+data = np.array([10, 20, 30, 40, 50], dtype=float)
+
+# Step 2: Normalize Data
+minimum = data.min()
+maximum = data.max()
+
+scaled = (data - minimum) / (maximum - minimum)
+
+# Step 3: Prepare Input and Output
+X = []
+y = []
+
+for i in range(len(scaled) - 2):
+    X.append(scaled[i:i+2])
+    y.append(scaled[i+2])
+
+X = np.array(X)
+y = np.array(y)
+
+# Step 4: Create Neural Network Model
+model = MLPRegressor(
+    hidden_layer_sizes=(16,),
+    activation='tanh',
+    solver='lbfgs',
+    max_iter=5000,
+    random_state=42
+)
+
+# Step 5: Train Model
+model.fit(X, y)
+
+# Step 6: Predict Next Value
+test = scaled[-2:].reshape(1, 2)
+prediction = model.predict(test)
+
+# Step 7: Convert to Original Scale
+next_value = prediction[0] * (maximum - minimum) + minimum
+
+# Step 8: Display Output
+print("Original Sequence:", data)
+print("Predicted Next Value:", round(float(next_value), 2))
+print("Expected Next Value: 60")
+
+
+
+
+# Q10: Data Compression using PCA Reconstruction
+
+import numpy as np
+import pandas as pd
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+
+# Step 1: Create Dataset
+X = np.array([
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [4, 5]
+], dtype=float)
+
+# Step 2: Standardize Data
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Step 3: Apply PCA
+pca = PCA(n_components=1)
+
+# Step 4: Reduce Dimensions
+X_reduced = pca.fit_transform(X_scaled)
+
+# Step 5: Reconstruct Data
+X_reconstructed_scaled = pca.inverse_transform(X_reduced)
+
+X_reconstructed = scaler.inverse_transform(
+    X_reconstructed_scaled
+)
+
+# Step 6: Display Results
+print("Original Dataset:")
+print(X)
+
+print("\nReduced Dataset:")
+print(X_reduced)
+
+print("\nReconstructed Dataset:")
+print(np.round(X_reconstructed, 3))
+
+print("\nExplained Variance Ratio:")
+print(pca.explained_variance_ratio_)
+
+
+
+# Q11: Safety Alarm using Perceptron - NAND Gate
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import Perceptron
+
+# Step 1: Create Dataset
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+y = np.array([1, 1, 1, 0])
+
+# Step 2: Create Perceptron Model
+model = Perceptron(
+    max_iter=1000,
+    eta0=0.1,
+    random_state=42
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Prediction
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame(X, columns=["S1", "S2"])
+df["Actual Alarm"] = y
+df["Predicted Alarm"] = y_pred
+
+print("Safety Alarm - NAND Gate")
+print(df)
+
+
+
+# Q12: Silent Room using Perceptron - NOR Gate
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import Perceptron
+
+# Step 1: Create Dataset
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+y = np.array([1, 0, 0, 0])
+
+# Step 2: Create Perceptron Model
+model = Perceptron(
+    max_iter=1000,
+    eta0=0.1,
+    random_state=42
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Prediction
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame(X, columns=["S1", "S2"])
+df["Actual Output"] = y
+df["Predicted Output"] = y_pred
+
+print("Silent Room - NOR Gate")
+print(df)
+
+
+
+# Q13: Employee Promotion Prediction using MLPClassifier
+
+import numpy as np
+import pandas as pd
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+# Step 1: Create Dataset
+X = np.array([
+    [1],
+    [2],
+    [3],
+    [4],
+    [5],
+    [6]
+])
+
+y = np.array([0, 0, 0, 1, 1, 1])
+
+# Step 2: Create MLP Model
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(5,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Prediction
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame({
+    "Rating": X.flatten(),
+    "Actual Promotion": y,
+    "Predicted Promotion": y_pred
+})
+
+print("Employee Promotion Prediction")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[7]])
+print("\nPromotion Prediction:", model.predict(test)[0])
+
+
+
+# Q14: Loan Approval Prediction using MLPClassifier
+
+import numpy as np
+import pandas as pd
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+# Step 1: Create Dataset
+X = np.array([
+    [10000],
+    [15000],
+    [20000],
+    [30000],
+    [40000],
+    [50000]
+])
+
+y = np.array([0, 0, 0, 1, 1, 1])
+
+# Step 2: Create MLP Model
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(5,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Prediction
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame({
+    "Monthly Income": X.flatten(),
+    "Actual Approved": y,
+    "Predicted Approved": y_pred
+})
+
+print("Loan Approval Prediction")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[35000]])
+print("\nLoan Approval Prediction:", model.predict(test)[0])
+
+
+
+# Q15: Placement Eligibility using MLPClassifier
+
+import numpy as np
+import pandas as pd
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+# Step 1: Create Dataset
+X = np.array([
+    [4],
+    [5],
+    [6],
+    [7],
+    [8],
+    [9]
+])
+
+y = np.array([0, 0, 0, 1, 1, 1])
+
+# Step 2: Create MLP Model
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(5,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Prediction
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame({
+    "CGPA": X.flatten(),
+    "Actual Eligible": y,
+    "Predicted Eligible": y_pred
+})
+
+print("Placement Eligibility Prediction")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[7.5]])
+print("\nPlacement Eligibility:", model.predict(test)[0])
+
+
+
+# Q16: Scholarship Selection using SGDClassifier
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+# Step 1: Create Dataset
+X = np.array([
+    [40],
+    [50],
+    [60],
+    [70],
+    [80],
+    [90]
+])
+
+y = np.array([0, 0, 0, 1, 1, 1])
+
+# Step 2: Create SGD Model
+model = make_pipeline(
+    StandardScaler(),
+    SGDClassifier(
+        loss='hinge',
+        max_iter=5000,
+        tol=1e-4,
+        random_state=42
+    )
+)
+
+# Step 3: Train Model
+model.fit(X, y)
+
+# Step 4: Prediction
+y_pred = model.predict(X)
+
+# Step 5: Display Results
+df = pd.DataFrame({
+    "Academic Score": X.flatten(),
+    "Actual Scholarship": y,
+    "Predicted Scholarship": y_pred
+})
+
+print("Scholarship Selection Prediction")
+print(df)
+
+# Step 6: Test New Input
+test = np.array([[75]])
+print("\nScholarship Prediction:", model.predict(test)[0])
+
+
+
+# Q17: Image Processing using Convolution
+
+import numpy as np
+from scipy.signal import convolve2d
+
+# Step 1: Create Image Matrix
+image = np.array([
+    [2, 1, 0],
+    [1, 3, 2],
+    [0, 2, 4]
+])
+
+# Step 2: Create 3x3 Filter of Ones
+kernel = np.ones((3, 3))
+
+# Step 3: Perform Convolution
+output = convolve2d(image, kernel, mode='valid')
+
+# Step 4: Display Results
+print("Original Image Matrix:")
+print(image)
+
+print("\n3x3 Filter of Ones:")
+print(kernel)
+
+print("\nConvolution Result:")
+print(output)
+
+
+
+# Q18: Production Forecast using SimpleRNN
+
+import numpy as np
+
+# Step 1: Create Sequence Dataset
+data = np.array([5, 10, 15, 20, 25], dtype=float)
+
+# Step 2: Normalize Data
+minimum = data.min()
+maximum = data.max()
+
+scaled = (data - minimum) / (maximum - minimum)
+
+# Step 3: Prepare Input and Output
+X = []
+y = []
+
+for i in range(len(scaled) - 2):
+    X.append(scaled[i:i+2])
+    y.append(scaled[i+2])
+
+X = np.array(X)
+y = np.array(y)
+
+# Step 4: Simple RNN Calculation
+# Learn the linear sequence pattern using NumPy
+
+X_train = np.column_stack((X, np.ones(len(X))))
+
+weights = np.linalg.lstsq(X_train, y, rcond=None)[0]
+
+# Step 5: Predict Next Value
+test = scaled[-2:]
+
+test_input = np.append(test, 1)
+
+prediction = np.dot(test_input, weights)
+
+# Step 6: Convert Prediction to Original Scale
+next_value = prediction * (maximum - minimum) + minimum
+
+# Step 7: Display Output
+print("Original Sequence:", data)
+print("Predicted Next Value:", round(float(next_value), 2))
+print("Expected Next Value based on sequence: 30")
+
+
+
+
+# Q19: Feature Reduction using PCA
+
+import numpy as np
+import pandas as pd
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+
+# Step 1: Create Dataset
+X = np.array([
+    [150, 50],
+    [155, 55],
+    [160, 60],
+    [165, 65]
+])
+
+# Step 2: Standardize Data
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Step 3: Apply PCA
+pca = PCA(n_components=1)
+
+# Step 4: Reduce Dimensions
+X_reduced = pca.fit_transform(X_scaled)
+
+# Step 5: Display Results
+print("Original Dataset:")
+print(pd.DataFrame(X, columns=["Height", "Weight"]))
+
+print("\nReduced Dataset (1 Dimension):")
+result = pd.DataFrame({
+    "Reduced Feature": X_reduced.flatten()
+})
+
+print(result)
+
+# Step 6: Display Explained Variance
+print("\nExplained Variance Ratio:")
+print(pca.explained_variance_ratio_)
